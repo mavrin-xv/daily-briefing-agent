@@ -1,0 +1,10 @@
+# crontab -e   (Linux / macOS). One line is the whole scheduler.
+# The ticker decides what is due; cron only wakes it up every 30 minutes.
+# Missed runs (laptop asleep) are caught up inside each step's catch_up_hours.
+SHELL=/bin/bash
+TELEGRAM_BOT_TOKEN=put-your-token-here
+TELEGRAM_CHAT_ID=put-your-chat-id-here
+*/30 * * * * cd "$HOME/briefing" && python3 skills/brief-ticker/scripts/ticker.py --config ticker.json >> state/cron.out 2>&1
+
+# Windows Task Scheduler equivalent (one command, run in an elevated prompt):
+# schtasks /Create /SC MINUTE /MO 30 /TN brief-ticker /TR "py -3 C:\briefing\skills\brief-ticker\scripts\ticker.py --config C:\briefing\ticker.json"

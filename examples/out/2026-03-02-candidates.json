@@ -1,0 +1,82 @@
+{
+  "generated": "2026-03-02T08:00:00+00:00",
+  "window_hours": 36.0,
+  "sources": [
+    {
+      "source": "Indie Hackers Digest",
+      "status": "ok",
+      "fetched": 3,
+      "in_window": 2,
+      "new": 2
+    },
+    {
+      "source": "Builder News",
+      "status": "ok",
+      "fetched": 3,
+      "in_window": 3,
+      "new": 3
+    },
+    {
+      "source": "Dead Feed",
+      "status": "failed",
+      "reason": "[Errno 2] No such file or directory: 'feeds\\\\dead-feed.xml'"
+    }
+  ],
+  "items": [
+    {
+      "id": "4d5f5c724480b99a",
+      "title": "Open-source agent framework ships scheduled tasks",
+      "url": "https://example.com/agent-scheduled",
+      "source": "Indie Hackers Digest",
+      "weight": 2.0,
+      "tags": [
+        "growth"
+      ],
+      "published": "2026-03-01T21:00:00+00:00",
+      "summary": "Cron-style triggers now run agents without a server process.",
+      "also_in": [
+        "Builder News"
+      ]
+    },
+    {
+      "id": "a399aa7e0674d2ae",
+      "title": "Small coffee roaster grows wholesale list with a free brewing guide",
+      "url": "https://example.com/roaster-guide",
+      "source": "Indie Hackers Digest",
+      "weight": 2.0,
+      "tags": [
+        "growth"
+      ],
+      "published": "2026-03-02T06:10:00+00:00",
+      "summary": "A two-person roaster turned a PDF brewing guide into 140 cafe leads in a month.",
+      "also_in": []
+    },
+    {
+      "id": "ddc1fbcc22bb1624",
+      "title": "Instagram tests keyword auto-replies for creators",
+      "url": "https://example.com/ig-keyword-replies",
+      "source": "Builder News",
+      "weight": 1.0,
+      "tags": [
+        "agents"
+      ],
+      "published": "2026-03-02T05:00:00+00:00",
+      "summary": "Comment a word, get a DM: native, no third-party tool.",
+      "also_in": []
+    },
+    {
+      "id": "54e7be6fb6733eca",
+      "title": "Pricing page teardown: three tiers that converted",
+      "url": "https://example.com/pricing-teardown",
+      "source": "Builder News",
+      "weight": 1.0,
+      "tags": [
+        "agents"
+      ],
+      "published": "2026-03-01T15:00:00+00:00",
+      "summary": "A B2B tool cut tiers from five to three.",
+      "also_in": []
+    }
+  ],
+  "dropped_as_duplicates": 1
+}

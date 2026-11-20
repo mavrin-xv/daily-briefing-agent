@@ -1,0 +1,9 @@
+{
+  "window_hours": 36,
+  "max_items": 40,
+  "sources": [
+    {"name": "Indie Hackers Digest", "url": "https://example.com/ih.rss", "weight": 2, "tags": ["growth"]},
+    {"name": "Builder News", "url": "https://example.com/builder.atom", "weight": 1, "tags": ["agents"]},
+    {"name": "Dead Feed", "url": "https://example.invalid/feed", "weight": 1, "tags": []}
+  ]
+}

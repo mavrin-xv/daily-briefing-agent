@@ -1,0 +1,15 @@
+Morning brief 2026-03-02: 1 step(s) need attention
+
+[OK] signals: done
+[OK] morning-brief: done
+[FAIL] crm-export: capped (CRM API returned 401: token expired)
+[..] evening-review: pending
+
+--- Brief ---
+# Morning brief, Mon 2 Mar 2026
+System: 1 alert. Step crm-export failed (CRM token expired). Pipeline numbers below are from Friday.
+**#1 today:** Call Northwind Bakery before 11:00. Open 4 days; today you either call or drop the lead.
+## Today
+1. Northwind Bakery call (sample order, 4 days open).
+2. Brewing guide: outline is done, write sections 1 and 2.
+3. Decide the Saturday market stall (3 days open; see decision below).

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Builder News</title>
+<entry><title>Open source agent framework ships scheduled tasks</title><link href="https://example.com/agent-scheduled/"/><updated>2026-03-01T22:00:00Z</updated><summary>Same story as elsewhere, different wording.</summary></entry>
+<entry><title>Instagram tests keyword auto-replies for creators</title><link href="https://example.com/ig-keyword-replies"/><updated>2026-03-02T05:00:00Z</updated><summary>Comment a word, get a DM: native, no third-party tool.</summary></entry>
+<entry><title>Pricing page teardown: three tiers that converted</title><link href="https://example.com/pricing-teardown"/><updated>2026-03-01T15:00:00Z</updated><summary>A B2B tool cut tiers from five to three.</summary></entry>
+</feed>

@@ -1,0 +1,22 @@
+{
+  "state_dir": "out/state",
+  "steps": [
+    {"name": "signals", "at": "00:00", "catch_up_hours": 24,
+     "command": ["{python}", "../skills/signals-digest/scripts/fetch_sources.py", "--sources", "sources.json", "--offline", "feeds", "--now", "2026-03-02T08:00:00Z", "--seen", "out/state/seen.json", "--out", "out/{date}-candidates.json"],
+     "expect": "out/{date}-candidates.json"},
+    {"name": "morning-brief", "at": "00:00", "catch_up_hours": 24,
+     "command": ["{python}", "-c", "import shutil; shutil.copy('sample-morning-brief.md', 'out/{date}-morning.md')"],
+     "expect": "out/{date}-morning.md"},
+    {"name": "crm-export", "at": "00:00", "catch_up_hours": 24, "max_attempts": 1,
+     "command": ["{python}", "-c", "import sys; sys.exit('CRM API returned 401: token expired')"],
+     "expect": "out/{date}-crm.csv"},
+    {"name": "evening-review", "at": "23:59", "command": ["{python}", "-c", "pass"], "expect": "out/{date}-evening.md"}
+  ],
+  "summary": {"title": "Morning brief", "at": "00:00", "send": "stdout",
+              "include": [{"label": "Brief", "path": "out/{date}-morning.md", "lines": 12}]},
+  "health": {
+    "daily_files": [{"label": "daily note", "path": "notes/daily/{date}.md", "days": 3}],
+    "freshness": [{"path": "notes/priorities.md", "max_age_days": 7}],
+    "ticker_max_age_min": 90
+  }
+}

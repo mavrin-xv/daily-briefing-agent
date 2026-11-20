@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Indie Hackers Digest</title>
+<item><title>Small coffee roaster grows wholesale list with a free brewing guide</title><link>https://example.com/roaster-guide?utm_source=rss</link><pubDate>Mon, 02 Mar 2026 06:10:00 GMT</pubDate><description>A two-person roaster turned a PDF brewing guide into 140 cafe leads in a month.</description></item>
+<item><title>Open-source agent framework ships scheduled tasks</title><link>https://example.com/agent-scheduled</link><pubDate>Sun, 01 Mar 2026 21:00:00 GMT</pubDate><description>Cron-style triggers now run agents without a server process.</description></item>
+<item><title>An old post from last month</title><link>https://example.com/old</link><pubDate>Mon, 02 Feb 2026 06:10:00 GMT</pubDate><description>Outside the window.</description></item>
+</channel></rss>

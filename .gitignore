@@ -1,0 +1,9 @@
+state/
+briefs/
+examples/out/state/
+__pycache__/
+*.pyc
+.env
+ticker.json
+/sources.json
+.DS_Store

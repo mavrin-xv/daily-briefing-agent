@@ -1,0 +1,122 @@
+{
+  "state_dir": "state",
+  "steps": [
+    {
+      "name": "signals",
+      "at": "07:00",
+      "catch_up_hours": 5,
+      "max_attempts": 3,
+      "timeout_sec": 300,
+      "command": [
+        "{python}",
+        "skills/signals-digest/scripts/fetch_sources.py",
+        "--sources",
+        "sources.json",
+        "--seen",
+        "state/seen.json",
+        "--out",
+        "briefs/{date}-candidates.json"
+      ],
+      "expect": "briefs/{date}-candidates.json"
+    },
+    {
+      "name": "morning-brief",
+      "at": "07:30",
+      "catch_up_hours": 5,
+      "max_attempts": 2,
+      "timeout_sec": 900,
+      "command": [
+        "claude",
+        "-p",
+        "Use the morning-brief skill for {date}. Write briefs/{date}-morning.md. Do not send anything.",
+        "--permission-mode",
+        "acceptEdits"
+      ],
+      "expect": "briefs/{date}-morning.md"
+    },
+    {
+      "name": "mark-seen",
+      "at": "08:05",
+      "catch_up_hours": 12,
+      "max_attempts": 2,
+      "command": [
+        "{python}",
+        "skills/signals-digest/scripts/fetch_sources.py",
+        "--seen",
+        "state/seen.json",
+        "--mark-seen-from",
+        "briefs/{date}-candidates.json"
+      ]
+    },
+    {
+      "name": "evening-review",
+      "at": "21:30",
+      "catch_up_hours": 3,
+      "max_attempts": 2,
+      "timeout_sec": 900,
+      "command": [
+        "claude",
+        "-p",
+        "Use the evening-review skill for {date}. Write briefs/{date}-evening.md. Do not send anything.",
+        "--permission-mode",
+        "acceptEdits"
+      ],
+      "expect": "briefs/{date}-evening.md"
+    },
+    {
+      "name": "weekly-review",
+      "days": [
+        "sun"
+      ],
+      "at": "18:00",
+      "catch_up_hours": 24,
+      "command": [
+        "claude",
+        "-p",
+        "Use the evening-review skill in weekly mode for the week ending {date}. Write briefs/{date}-week.md.",
+        "--permission-mode",
+        "acceptEdits"
+      ],
+      "expect": "briefs/{date}-week.md"
+    }
+  ],
+  "summary": {
+    "title": "Morning brief",
+    "at": "08:00",
+    "send": "telegram",
+    "include": [
+      {
+        "label": "Brief",
+        "path": "briefs/{date}-morning.md",
+        "lines": 30
+      },
+      {
+        "label": "Last night's review",
+        "path": "briefs/{yesterday}-evening.md",
+        "lines": 8
+      }
+    ]
+  },
+  "health": {
+    "daily_files": [
+      {
+        "label": "morning brief",
+        "path": "briefs/{date}-morning.md",
+        "days": 3
+      },
+      {
+        "label": "daily note",
+        "path": "notes/daily/{date}.md",
+        "days": 3
+      }
+    ],
+    "freshness": [
+      {
+        "path": "notes/priorities.md",
+        "max_age_days": 7
+      }
+    ],
+    "ticker_max_age_min": 90,
+    "pm2_process": "brief-ticker"
+  }
+}

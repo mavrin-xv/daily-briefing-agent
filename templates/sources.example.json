@@ -1,0 +1,46 @@
+{
+  "window_hours": 36,
+  "max_items": 40,
+  "sources": [
+    {
+      "name": "Hacker News front page",
+      "url": "https://hnrss.org/frontpage?points=150",
+      "weight": 2,
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "name": "r/SideProject",
+      "url": "https://www.reddit.com/r/SideProject/top/.rss?t=day",
+      "weight": 1,
+      "tags": [
+        "indie"
+      ]
+    },
+    {
+      "name": "GitHub releases of a tool you use",
+      "url": "https://github.com/OWNER/REPO/releases.atom",
+      "weight": 2,
+      "tags": [
+        "tools"
+      ]
+    },
+    {
+      "name": "A YouTube channel",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID",
+      "weight": 1,
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "name": "A Substack newsletter",
+      "url": "https://NAME.substack.com/feed",
+      "weight": 2,
+      "tags": [
+        "newsletter"
+      ]
+    }
+  ]
+}
