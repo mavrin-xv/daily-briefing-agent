@@ -21,6 +21,19 @@
 - **2 must-read:** a few high-signal newsletters.
 - **1 normal:** broad sources. Most of your list.
 
+The weights and the starter feeds in `templates/sources.example.json` are a shipped example. Build your list from links you acted on: see `docs/build-your-own-canon.md` in the pack repo.
+
+## Tuning keys in sources.json
+
+Optional. The script holds the defaults; `sources.json` (or a file passed with `--config`) is the slot that overrides them. Current defaults are written out in `templates/sources.example.json`.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `dedupe_threshold` | 0.75 | title word overlap, 0 to 1, at which two items count as one story |
+| `seen_keep_days` | 30 | how long a shown item stays in `state/seen.json` |
+| `stop_words` | short English list | words ignored when titles are compared; replace for another language |
+| `drop_query_params` | utm, ref, fbclid and similar | regex of URL parameters removed before URLs are compared |
+
 ## Keeping the list healthy
 
 - Start with 5 to 10 sources. More sources means more dedupe work and lower average quality.

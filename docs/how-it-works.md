@@ -27,7 +27,7 @@ Hand-kept files (priorities, open threads) go stale without anyone noticing. Che
 
 ## Why carry-over forces a verdict
 
-A task that stays on the list for days is usually not a task anymore; it is a decision nobody made. After 3 open days the evening review stops listing it and asks for one of four verdicts: do it first tomorrow, give it a date, hand it off, or drop it. The threshold is a flag (`carryover.py --threshold`).
+A task that stays on the list for days is usually not a task anymore; it is a decision nobody made. After 3 open days the evening review stops listing it and asks for one of four verdicts: do it first tomorrow, give it a date, hand it off, or drop it. The threshold is a flag (`carryover.py --threshold`) or a key in the `carryover` section of `ticker.json`.
 
 ## Why the model never sends
 

@@ -52,6 +52,8 @@ Paths come from the project; if the owner keeps them elsewhere, use theirs and s
 
 The exact layout, a filled example and the signal scoring rubric: [references/brief-format.md](references/brief-format.md). A full sample from invented data: `examples/sample-morning-brief.md` at the repo root.
 
+The shipped layout and scoring rubric are an example. When `notes/priorities.md` has a `## My brief rules` section, it wins: see `docs/build-your-own-canon.md` in the pack repo.
+
 ## Failure modes
 
 | Symptom | Cause | Fix |

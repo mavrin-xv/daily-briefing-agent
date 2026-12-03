@@ -1,5 +1,8 @@
 # Morning brief format
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+> Your own version goes under `## My brief rules` in `notes/priorities.md`; when that section exists, it wins over this file.
+
 ## Layout (fixed order)
 
 ```
@@ -48,7 +51,7 @@ Drop on sight: items that break a `## Hard no`, pure funding/stock news with no 
 
 ## The three action points (when a signal earns more space)
 
-The source workflow this pack came from used three bullets per signal. Keep them only for the top 1 to 2 signals on a quiet day:
+A signal can carry three bullets instead of one action line. Keep them only for the top 1 to 2 signals on a quiet day:
 1. **Do:** a concrete step in your system this week (a test, a page, a message).
 2. **Money angle:** only when it is natural. A specific offer and price, or skip the bullet. Never force one.
 3. **Zoom out:** what the signal means for the market or the owner's position.

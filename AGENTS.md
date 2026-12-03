@@ -20,3 +20,4 @@ Guidance for an AI agent working with or on this repo.
   python3 ../skills/brief-ticker/scripts/ticker.py --config ticker.demo.json --status
   ```
 - Fail visibly: a new step or source must show its status in the summary. No silent skips.
+- `templates/sources.example.json` and the `carryover` section of `templates/ticker.example.json` hold the built-in defaults of `fetch_sources.py` and `carryover.py`. If you change a default in a script, change the example JSON too. Method for owners: `docs/build-your-own-canon.md`.

@@ -15,21 +15,48 @@ schedule it with a date, delegate it, or delete it.
 Usage:
   python3 carryover.py --notes notes/daily                # latest note vs history
   python3 carryover.py --notes notes/daily --date 2026-03-04 --threshold 3 --json
-Exit: 0 always (it reports, it does not judge).
+  python3 carryover.py --notes notes/daily --config ticker.json   # your own numbers
+
+--config PATH: a JSON file with a "carryover" section (defaults are in
+templates/ticker.example.json): threshold 3, lookback 14, similarity 0.6, min_word_chars 3.
+A flag on the command line wins over the config; the config wins over the built-in default.
+Exit: 0 always (it reports, it does not judge); 2 when the --config file cannot be used.
 """
 import argparse, datetime as dt, json, re, sys
 from pathlib import Path
 
 ITEM = re.compile(r"^\s*[-*]\s+\[( |x|X)\]\s+(.+?)\s*$")
+CFG = {"threshold": 3, "lookback": 14, "similarity": 0.6, "min_word_chars": 3}
+
+
+def apply_config(path):
+    """Read the "carryover" section of a JSON file. Unknown keys are ignored."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        sec = data.get("carryover", {}) if isinstance(data, dict) else None
+        if not isinstance(sec, dict):
+            raise ValueError("expected a JSON object with a \"carryover\" object in it")
+        for key in ("threshold", "lookback", "min_word_chars"):
+            if key in sec:
+                CFG[key] = int(sec[key])
+                if CFG[key] < 1:
+                    raise ValueError(f"{key} must be 1 or more")
+        if "similarity" in sec:
+            CFG["similarity"] = float(sec["similarity"])
+            if not 0 < CFG["similarity"] <= 1:
+                raise ValueError("similarity must be above 0 and at most 1")
+    except (OSError, TypeError, ValueError) as e:
+        print(f"config: cannot use {path}: {e}", file=sys.stderr)
+        sys.exit(2)
 
 
 def norm(s):
     s = re.sub(r"\(carried.*?\)|\[\d+d\]", "", s.lower())
-    return {w for w in re.findall(r"[a-z0-9Ѐ-ӿ]+", s) if len(w) > 2}
+    return {w for w in re.findall(r"[a-z0-9Ѐ-ӿ]+", s) if len(w) >= CFG["min_word_chars"]}
 
 
 def same(a, b):
-    return bool(a and b) and len(a & b) / len(a | b) >= 0.6
+    return bool(a and b) and len(a & b) / len(a | b) >= CFG["similarity"]
 
 
 def read_items(p):
@@ -47,10 +74,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--notes", required=True, help="folder with YYYY-MM-DD.md notes")
     ap.add_argument("--date", help="note to analyse (default: newest in folder)")
-    ap.add_argument("--threshold", type=int, default=3)
-    ap.add_argument("--lookback", type=int, default=14)
+    ap.add_argument("--threshold", type=int, default=None, help="days open that force a decision (default 3)")
+    ap.add_argument("--lookback", type=int, default=None, help="days of history to read (default 14)")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--config", help="JSON file with a \"carryover\" section (see templates/ticker.example.json)")
     a = ap.parse_args()
+    if a.config:
+        apply_config(a.config)
+    if a.threshold is None:
+        a.threshold = CFG["threshold"]
+    if a.lookback is None:
+        a.lookback = CFG["lookback"]
     folder = Path(a.notes)
     dates = sorted(p.stem for p in folder.glob("????-??-??.md"))
     if not dates:

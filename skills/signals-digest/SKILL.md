@@ -13,6 +13,8 @@ Most news digests fail the same way: forty links, no reason to care, the same st
 2. Make sure `notes/priorities.md` has a `## Signals I care about` section. Scoring is impossible without it; if it is missing, ask the owner for five topics and write them there.
 3. Feed URL patterns that work without keys are in [references/sources.md](references/sources.md).
 
+The starter feeds, the rubric, the cut at 5 and the skip list are a shipped example. A `## My brief rules` section in `notes/priorities.md` wins over them, and the dedupe numbers can be set in `sources.json`: see `docs/build-your-own-canon.md` in the pack repo.
+
 ## Procedure
 
 1. **Fetch.**

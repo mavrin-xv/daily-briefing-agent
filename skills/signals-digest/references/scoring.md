@@ -1,5 +1,8 @@
 # Signal scoring
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+> Your own version goes under `## My brief rules` in `notes/priorities.md`; when that section exists, it wins over this file.
+
 Score against `notes/priorities.md`, not against what is interesting in general. The question is "would this owner do something different this week?"
 
 | Axis | 0 | 1 | 2 | 3 |

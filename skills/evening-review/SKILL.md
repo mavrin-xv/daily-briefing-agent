@@ -27,6 +27,7 @@ The morning brief is only as good as the evening that fed it. This skill turns t
    - `HAND OFF` to a named person or tool,
    - `DROP` it was never going to happen; say why in five words.
    If the owner is in the session, ask once with the four options. If running unattended, propose one and mark it `(proposed)`.
+   The four verdicts and the 3 day rule are a shipped example. A `## My brief rules` section in `notes/priorities.md` wins, and the numbers can be set in the `carryover` section of `ticker.json` (add `--config ticker.json` to the script call): see `docs/build-your-own-canon.md` in the pack repo.
 5. **Name the blocker** for the morning #1 if it was not done, in one line: waiting on someone, unclear next step, avoided, or no time. "Avoided" is a valid and useful answer.
 6. **Tomorrow's #1.** One verb, one object. Write it into tomorrow's note `notes/daily/{tomorrow}.md` as the first unchecked item (create the note from `templates/daily-note.md` if missing) so the morning brief finds it.
 7. **System line.** Failed or missed steps today, from the ticker state. One line each. If none, `System: ok`.
@@ -69,5 +70,5 @@ System: ok
 | Symptom | Fix |
 |---|---|
 | No checklist in the daily note | ask for three lines of what happened, or read the session log; say the score is from memory |
-| Carry-over misses a reworded task | the match is fuzzy (Jaccard 0.6); tell the owner to keep the first three words stable |
+| Carry-over misses a reworded task | the match is fuzzy (Jaccard 0.6, `similarity` in the `carryover` config section); tell the owner to keep the first three words stable |
 | Every task is "carried" | the daily list is too long; propose max 5 items per day |

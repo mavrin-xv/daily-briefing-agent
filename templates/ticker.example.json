@@ -42,6 +42,8 @@
       "command": [
         "{python}",
         "skills/signals-digest/scripts/fetch_sources.py",
+        "--sources",
+        "sources.json",
         "--seen",
         "state/seen.json",
         "--mark-seen-from",
@@ -118,5 +120,12 @@
     ],
     "ticker_max_age_min": 90,
     "pm2_process": "brief-ticker"
+  },
+  "carryover": {
+    "_comment": "Read by carryover.py when you pass --config ticker.json; the ticker ignores this section. These are the built-in defaults. threshold: open days that force a verdict. lookback: days of notes to read. similarity: word overlap (0 to 1) at which a reworded task counts as the same task. min_word_chars: shorter words are ignored in the match.",
+    "threshold": 3,
+    "lookback": 14,
+    "similarity": 0.6,
+    "min_word_chars": 3
   }
 }

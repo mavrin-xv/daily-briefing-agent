@@ -10,6 +10,7 @@ Full working example: `templates/ticker.example.json`. Demo that runs offline: `
 | `steps` | required | list of steps, run in order on each tick |
 | `summary` | none | the one daily message; omit to run steps without a summary |
 | `health` | none | settings for `health_check.py` |
+| `carryover` | none | numbers for `carryover.py`, read only when that script gets `--config ticker.json`; the ticker ignores it |
 
 ## Step
 
@@ -61,6 +62,17 @@ The summary is sent once per day. `--resend` sends it again. A delivery failure 
 | `freshness` | `[{path, max_age_days, regex}]`: alert when the date in the file body is too old. Default regex matches a line `Updated: YYYY-MM-DD` |
 | `ticker_max_age_min` | alert when the last tick is older than this |
 | `pm2_process` | PM2 app name to check; skipped when `pm2` is not installed |
+
+## carryover
+
+The script holds the defaults; this section is the slot that overrides them. A flag on the command line (`--threshold`, `--lookback`) wins over the section.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `threshold` | 3 | open days in a row that force a verdict |
+| `lookback` | 14 | days of notes to read |
+| `similarity` | 0.6 | word overlap, 0 to 1, at which a reworded task counts as the same task |
+| `min_word_chars` | 3 | shorter words are ignored in the match |
 
 ## State file
 

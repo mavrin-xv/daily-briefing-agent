@@ -13,3 +13,8 @@ System: 1 alert. Step crm-export failed (CRM token expired). Pipeline numbers be
 1. Northwind Bakery call (sample order, 4 days open).
 2. Brewing guide: outline is done, write sections 1 and 2.
 3. Decide the Saturday market stall (3 days open; see decision below).
+## Decisions waiting on you
+- Saturday stall: keep or drop. Last 4 Saturdays averaged 3 wholesale leads; the guide flow is not live yet. Suggest: keep until the guide is live, then compare.
+- Wholesale price 24 -> 26 EUR: blocked on February margins. Invoices went out yesterday, margins can be computed today.
+## Signals (4 new, 2 sources ok, 1 failed: Dead Feed)
+1. **A small roaster got 140 cafe leads from a free brewing guide.** Same play as your Q1 goal 2. Action: copy their gate (email + cafe name) into your guide page. Source: Indie Hackers Digest, example.com/roaster-guide

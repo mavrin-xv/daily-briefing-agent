@@ -22,6 +22,9 @@ Usage:
 sources.json: {"window_hours": 36, "max_items": 40, "sources": [
    {"name": "Hacker News front", "url": "https://hnrss.org/frontpage", "weight": 2,
     "tags": ["tech"]}, ...]}
+Optional tuning keys in the same file (defaults in templates/sources.example.json):
+   dedupe_threshold 0.75, seen_keep_days 30, stop_words [...], drop_query_params "regex".
+--config PATH reads the same tuning keys from another JSON file; it wins over sources.json.
 --offline DIR reads DIR/<slug-of-name>.xml instead of the network (tests, examples).
 A source whose url is "file:items.json" reads a JSON list of items (for scrapers).
 Exit: 0 ok, 1 every source failed, 2 bad arguments.
@@ -33,6 +36,46 @@ from pathlib import Path
 UA = "daily-briefing-agent/0.1 (+personal digest)"
 DROP_Q = re.compile(r"^(utm_.*|ref|ref_src|fbclid|gclid|mc_cid|mc_eid|si|igshid)$", re.I)
 STOP = set("a an the of to in on for and or with is are was be by at from as this that how why what new".split())
+CFG = {"dedupe_threshold": 0.75, "seen_keep_days": 30}
+
+
+def read_config(path):
+    """--config file: must exist and be a JSON object, else one line and exit 2."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"config: cannot read {path}: {e}", file=sys.stderr)
+        sys.exit(2)
+    if not isinstance(data, dict):
+        print(f"config: {path} must hold a JSON object", file=sys.stderr)
+        sys.exit(2)
+    return data
+
+
+def apply_config(data):
+    """Tuning keys from sources.json or --config. Missing keys keep the built-in default,
+    unknown keys are ignored, a bad value is one line and exit 2."""
+    global STOP, DROP_Q
+    try:
+        if "dedupe_threshold" in data:
+            v = float(data["dedupe_threshold"])
+            if not 0 < v <= 1:
+                raise ValueError("dedupe_threshold must be above 0 and at most 1")
+            CFG["dedupe_threshold"] = v
+        if "seen_keep_days" in data:
+            v = float(data["seen_keep_days"])
+            if v <= 0:
+                raise ValueError("seen_keep_days must be above 0")
+            CFG["seen_keep_days"] = v
+        if "stop_words" in data:
+            if not isinstance(data["stop_words"], list):
+                raise ValueError("stop_words must be a list of words")
+            STOP = {str(w).lower() for w in data["stop_words"]}
+        if "drop_query_params" in data:
+            DROP_Q = re.compile(str(data["drop_query_params"]), re.I)
+    except (TypeError, ValueError, re.error) as e:
+        print(f"config: {e}", file=sys.stderr)
+        sys.exit(2)
 
 
 def slug(s):
@@ -139,7 +182,8 @@ def load_json(p, default):
         return default
 
 
-def mark_seen(items, seen_path, keep_days=30):
+def mark_seen(items, seen_path, keep_days=None):
+    keep_days = CFG["seen_keep_days"] if keep_days is None else keep_days
     seen = load_json(seen_path, {})
     now = dt.datetime.now(dt.timezone.utc)
     for it in items:
@@ -160,9 +204,14 @@ def main():
     ap.add_argument("--now", help="ISO time to treat as now (tests)")
     ap.add_argument("--mark-seen", action="store_true", help="mark the written items as seen right away")
     ap.add_argument("--mark-seen-from", help="mark items of an existing candidates file as seen, then exit")
+    ap.add_argument("--config", help="JSON with tuning keys (dedupe_threshold, seen_keep_days, stop_words, "
+                                     "drop_query_params); wins over the same keys in --sources")
     a = ap.parse_args()
+    extra = read_config(a.config) if a.config else {}
 
     if a.mark_seen_from:
+        src_cfg = load_json(a.sources, {}) if a.sources else {}
+        apply_config({**(src_cfg if isinstance(src_cfg, dict) else {}), **extra})
         items = load_json(a.mark_seen_from, {}).get("items", [])
         print(f"seen-state now holds {mark_seen(items, a.seen)} ids")
         return 0
@@ -173,6 +222,7 @@ def main():
     if not cfg or "sources" not in cfg:
         print(f"cannot read sources from {a.sources}", file=sys.stderr)
         return 2
+    apply_config({**cfg, **extra})
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(dt.timezone.utc)
     if now.tzinfo is None:
         now = now.replace(tzinfo=dt.timezone.utc)
@@ -212,7 +262,7 @@ def main():
     kept = []
     for it in pool:
         tk = tokens(it["title"])
-        dup = next((k for k in kept if k["url"] == it["url"] or jaccard(tk, tokens(k["title"])) >= 0.75), None)
+        dup = next((k for k in kept if k["url"] == it["url"] or jaccard(tk, tokens(k["title"])) >= CFG["dedupe_threshold"]), None)
         if dup:
             if it["source"] not in dup["also_in"] and it["source"] != dup["source"]:
                 dup["also_in"].append(it["source"])
